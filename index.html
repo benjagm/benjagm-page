@@ -29,6 +29,7 @@
     background: var(--paper);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", system-ui, sans-serif;
+    overflow-x: clip;
   }
   .frame { max-width: 1600px; margin: 0 auto; padding: 0 var(--edge); }
 
@@ -146,9 +147,9 @@
   @media (min-width: 700px) {
     :root {
       --tie: 55%;
-      --wfont: clamp(3.25rem, 8.8vw, 8.8rem);
+      --wfont: clamp(3.25rem, min(8.8vw, 14.5svh), 8.8rem);
     }
-    .stair { padding-top: 7rem; }
+    .stair { padding-top: min(7rem, 9svh); }
     .word-row:nth-child(2) { margin-left: 8%; }
     .word-row:nth-child(3) { margin-left: 16%; }
 
@@ -168,10 +169,8 @@
 
     .values { margin-top: 6.5rem; }
     .value { display: flex; align-items: baseline; justify-content: space-between; gap: 2.5rem; }
-    /* quote grows and wraps if it has to; the author keeps its size, stays at the
-       right edge and shares the first baseline, so a longer quote never breaks the row */
-    .value p { max-width: none; flex: 1 1 auto; }
-    .value footer { margin-top: 0; text-align: right; flex: 0 0 auto; }
+    .value p { max-width: none; white-space: nowrap; }
+    .value footer { margin-top: 0; text-align: right; }
     .contact { margin-top: 4.5rem; }
     .colophon { padding-bottom: 5rem; }
   }
