@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Granados — Talks</title>
+<meta name="description" content="Talks and conference sessions by Benjamin Granados: APIs, developer experience, JSON Schema, community.">
+<meta property="og:title" content="Benjamin Granados — Talks">
+<meta property="og:description" content="Talks and conference sessions by Benjamin Granados: APIs, developer experience, JSON Schema, community.">
+<meta property="og:url" content="https://www.benjamingm.xyz/talks/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://www.benjamingm.xyz/talks/">
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --ink: #1a1a1a;
+    --secondary: #52504b;
+    --hairline: #dcd9d1;
+    --axis: #9d978a;
+    --edge: clamp(24px, 2.8vw, 56px);
+    --tfont: clamp(2.9rem, 9vw, 5.75rem);
+    --yfont: clamp(1.75rem, 4.2vw, 2.6rem);
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+  .frame { max-width: 1600px; margin: 0 auto; padding: 0 var(--edge); }
+
+  /* ---------- head: the house word-row — Talks runs into its thread ---------- */
+  .head { padding-top: min(6rem, 10svh); }
+  .crumb a {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding: 0.35rem 0;
+    display: inline-block;
+  }
+  .crumb a:hover { color: var(--secondary); border-bottom-color: var(--secondary); }
+  .crumb a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-bottom-color: transparent; }
+  .stair {
+    margin-top: 2.75rem;
+    display: flex;
+    align-items: baseline;
+    font-size: var(--tfont);
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+  }
+  .stair .thread { flex: 1 1 0; min-width: 0; border-bottom: 1px solid var(--axis); transform: translateY(-0.06em); margin-left: 0.12em; }
+  .intro { margin-top: 1.5rem; font-size: 1.0625rem; line-height: 1.5; max-width: 34ch; text-wrap: pretty; }
+
+  /* ---------- the years: the grid breaks the page ---------- */
+  .year {
+    margin: 4.5rem 0 0;
+    padding-bottom: 1.1rem;
+    font-size: var(--yfont);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .talks { list-style: none; }
+  .talk { border-top: 1px solid var(--hairline); padding: 1.15rem 0 1.45rem; }
+  .talks .talk:first-child { border-top: 0; }
+  .top { display: flex; flex-wrap: wrap; column-gap: 2.5rem; row-gap: 0.55rem; align-items: baseline; justify-content: space-between; }
+  .title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.008em; line-height: 1.38; max-width: 44ch; text-wrap: pretty; }
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    line-height: 1.7;
+    color: var(--secondary);
+  }
+  .material { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 1.6rem; }
+  .material a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding: 0.35rem 0;
+    display: inline-block;
+  }
+  .material a:hover { color: var(--secondary); border-bottom-color: var(--secondary); }
+  .material a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-bottom-color: transparent; }
+
+  /* ---------- the fork: one talk, four stages ---------- */
+  .fork { list-style: none; margin: 1.45rem 0 0; padding-left: 1.5rem; border-left: 1px solid var(--axis); }
+  .fork .talk:first-child { padding-top: 0.35rem; }
+  .fork .talk:last-child { padding-bottom: 0; }
+  .fork .talk + .talk { border-top: 1px solid var(--hairline); }
+  .fork .title { font-size: 1.0625rem; }
+  .note { margin-top: 0.55rem; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.05em; line-height: 1.6; color: var(--secondary); }
+
+  .tail { margin-top: 4.5rem; padding-bottom: 4rem; border-top: 1px solid var(--hairline); }
+  .tail .inner { padding-top: 1.5rem; }
+  .colophon { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; color: var(--secondary); }
+
+  @media (min-width: 700px) {
+    .head { padding-top: min(7rem, 9svh); }
+    .intro { font-size: 1.125rem; max-width: 40ch; }
+    .top { flex-wrap: nowrap; }
+    .title { max-width: 58ch; }
+    .meta { white-space: nowrap; }
+    .material { margin-top: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="frame head">
+    <p class="crumb"><a href="/">Home</a></p>
+    <h1 class="stair"><span class="word">Talks</span><span class="thread" aria-hidden="true"></span></h1>
+    <p class="intro">Talks, workshops and panels, 2021&ndash;2026. In Spanish and English. Most recent first.</p>
+  </header>
+
+  <section class="frame" aria-label="All talks, most recent first">
+
+    <h2 class="year">2026</h2>
+    <ol class="talks">
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">De la Developer Experience a la Agentic Experience: la próxima evolución de las APIs</h3>
+          <p class="meta">October 2026 &middot; APIAddicts Day 2026 &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://speakerdeck.com/benjagm/from-developer-experience-to-agentic-experience-the-next-evolution-of-apis" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+    </ol>
+
+    <h2 class="year">2025</h2>
+    <ol class="talks">
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">&iexcl;M&amp;M &mdash; De Madrid a MuleSoft! IA, API Ops y Automatizaci&oacute;n</h3>
+          <p class="meta">March 2025 &middot; MuleSoft Madrid meetup &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://www.slideshare.net/slideshow/m-m-de-madrid-a-mulesoft-ia-api-ops-y-automatizacion-pptx/277272522" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+    </ol>
+
+    <h2 class="year">2024</h2>
+    <ol class="talks">
+      <li class="talk">
+        <div class="top">
+          <h3 class="title">The state of JSON Schema</h3>
+          <p class="meta">December 2024 &middot; JSON Schema Conference &middot; apidays Paris 2024 &middot; EN</p>
+        </div>
+        <p class="material"><a href="https://youtu.be/L4FE87lVRto" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/state-of-json-schema-2024" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">Comunidad: la clave del &eacute;xito de tu proyecto Open Source</h3>
+          <p class="meta">October 2024 &middot; PyConES 2024 &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://youtu.be/Nd8etty1UD8" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/comunidad-la-clave-del-exito-de-tu-proyecto-open-source" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+    </ol>
+
+    <h2 class="year">2023</h2>
+    <ol class="talks">
+      <li class="talk">
+        <ol class="fork">
+          <li class="talk">
+            <div class="top">
+              <h3 class="title">I am sorry, Developer: your API just became an API Product</h3>
+              <p class="meta">June 2023 &middot; Geekle API Forum 2023 &middot; EN</p>
+            </div>
+            <p class="material"><a href="https://youtu.be/x8zbVYUQp1Y?t=7774" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/i-am-sorry-developer-your-api-just-became-a-product" target="_blank" rel="noopener noreferrer">Slides</a></p>
+            <p class="note">The talk starts at 2:09:34 into the Geekle track.</p>
+          </li>
+          <li class="talk">
+            <div class="top">
+              <h3 class="title">I am sorry, Developer: your API just became a Product</h3>
+              <p class="meta">June 2023 &middot; APIdays Helsinki &amp; North 2023 &middot; EN</p>
+            </div>
+            <p class="material"><a href="https://speakerdeck.com/benjagm/i-am-sorry-developer-your-api-just-became-a-product" target="_blank" rel="noopener noreferrer">Slides</a></p>
+          </li>
+          <li class="talk" lang="es">
+            <div class="top">
+              <h3 class="title">Lo siento, Developer: tu API acaba de convertirse en un producto</h3>
+              <p class="meta">March 2023 &middot; meetup APIAddicts &middot; ES</p>
+            </div>
+            <p class="material"><a href="https://youtu.be/o_O5g0Mliuk" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/i-am-sorry-developer-your-api-just-became-a-product" target="_blank" rel="noopener noreferrer">Slides</a></p>
+          </li>
+          <li class="talk" lang="es">
+            <div class="top">
+              <h3 class="title">Lo siento, Developer: tu API acaba de convertirse en un Producto</h3>
+              <p class="meta">March 2023 &middot; T3chFest 2023 &middot; ES</p>
+            </div>
+            <p class="material"><a href="https://youtu.be/H3b2-xtY88U" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/i-am-sorry-developer-your-api-just-became-a-product" target="_blank" rel="noopener noreferrer">Slides</a></p>
+          </li>
+        </ol>
+      </li>
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">Mesa redonda API First</h3>
+          <p class="meta">2023 &middot; API First Day &middot; APIAddicts &middot; ES</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 class="year">2022</h2>
+    <ol class="talks">
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">API Bootcamp</h3>
+          <p class="meta">November 2022 &middot; Boost Academy &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://speakerdeck.com/benjagm/api-bootcamp" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">APIs 101 para no developers</h3>
+          <p class="meta">November 2022 &middot; Malt Academy &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://speakerdeck.com/benjagm/apis-101-para-no-developers" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">La magia de OpenAPI Specification</h3>
+          <p class="meta">October 2022 &middot; PyConES 2022 &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://youtu.be/63bke8GuRCo" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/la-magia-de-openapi-specification" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">M&aacute;s all&aacute; del frontend: integrando las APIs de Telegram y WhatsApp</h3>
+          <p class="meta">May 2022 &middot; Codemotion 2022 &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://speakerdeck.com/benjagm/mas-alla-del-frontend-integrando-las-apis-de-telegram-y-whatsapp" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+    </ol>
+
+    <h2 class="year">2021</h2>
+    <ol class="talks">
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">Agile Communities of Practice como palanca de Transformaci&oacute;n Digital</h3>
+          <p class="meta">September 2021 &middot; Festival Agile Trends &middot; ES</p>
+        </div>
+      </li>
+      <li class="talk" lang="es">
+        <div class="top">
+          <h3 class="title">Lean Change Management en API Governance</h3>
+          <p class="meta">2021 &middot; APIAddicts Days 2021 &middot; ES</p>
+        </div>
+        <p class="material"><a href="https://youtu.be/QvBnkXiTwbM" target="_blank" rel="noopener noreferrer">Video</a><a href="https://speakerdeck.com/benjagm/como-aplicar-lean-change-management-en-implantaciones-complejas-de-api-governance" target="_blank" rel="noopener noreferrer">Slides</a></p>
+      </li>
+    </ol>
+
+  </section>
+
+  <footer class="frame tail">
+    <div class="inner">
+      <p class="colophon">&copy; Benjamin Granados 2026</p>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
