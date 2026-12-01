@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benjamin Granados — Talks</title>
+<title>My Talks — Benjamin Granados</title>
 <meta name="description" content="Talks and conference sessions by Benjamin Granados: APIs, developer experience, JSON Schema, community.">
-<meta property="og:title" content="Benjamin Granados — Talks">
-<meta property="og:description" content="Talks and conference sessions by Benjamin Granados: APIs, developer experience, JSON Schema, community.">
+<meta property="og:title" content="My Talks — Benjamin Granados">
+<meta property="og:description" content="API &amp; Developer Experience · JSON Schema, OpenAPI, comunidades.">
 <meta property="og:url" content="https://www.benjamingm.xyz/talks/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -61,6 +61,59 @@
   .stair .thread { flex: 1 1 0; min-width: 0; border-bottom: 1px solid var(--axis); transform: translateY(-0.06em); margin-left: 0.12em; }
   .intro { margin-top: 1.5rem; font-size: 1.0625rem; line-height: 1.5; max-width: 34ch; text-wrap: pretty; }
 
+  /* ---------- identity: the thread leads into the name ---------- */
+  .idrow { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1.25rem; }
+  .idrow .stair { flex: 1 1 0; min-width: 0; }
+  .who { flex: 1 1 100%; position: relative; z-index: 2; }
+  .who .name {
+    display: block;
+    padding: 0.8rem 0;
+    font-size: clamp(1.75rem, 5.2vw, 4.25rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    color: var(--ink);
+  }
+  .who .line {
+    display: block;
+    margin-top: 1.35rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--secondary);
+    max-width: 480px;
+  }
+  .who .links {
+    margin-top: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.6rem;
+    row-gap: 0.15rem;
+  }
+  .who .links a.who-link {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .who .links a.who-link:hover { color: var(--secondary); }
+  .who .links a.who-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  @media (min-width: 1050px) and (max-width: 1339px) {
+    .who .name { font-size: 3.1rem; letter-spacing: -0.025em; padding: 0.75rem 0; }
+  }
+  @media (min-width: 1340px) {
+    .who { flex: 0 0 auto; }
+    .who .name { font-size: 3.6rem; letter-spacing: -0.025em; padding: 0.85rem 0; }
+    .who .line { max-width: 560px; }
+  }
+
   /* ---------- the years: the grid breaks the page ---------- */
   .year {
     margin: 4.5rem 0 0;
@@ -114,6 +167,7 @@
     .title { max-width: 58ch; }
     .meta { white-space: nowrap; }
     .material { margin-top: 0.95rem; }
+    .who .line { margin-top: 1.75rem; }
   }
 </style>
 </head>
@@ -122,7 +176,16 @@
 
   <header class="frame head">
     <p class="crumb"><a href="/">Home</a></p>
-    <h1 class="stair"><span class="word">Talks</span><span class="thread" aria-hidden="true"></span></h1>
+    <div class="idrow">
+      <h1 class="stair"><span class="word">My Talks</span><span class="thread" aria-hidden="true"></span></h1>
+      <aside class="who" aria-label="About Benjamin Granados">
+        <p class="name">Benjamin Granados</p>
+        <p class="line">API &amp; Developer Experience &middot; JSON Schema, OpenAPI, comunidades.</p>
+        <p class="links">
+          <a class="who-link" href="https://www.linkedin.com/in/benjagranados" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Benjamin Granados">LinkedIn</a><a class="who-link" href="https://www.github.com/benjagm" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Benjamin Granados">GitHub</a><a class="who-link" href="https://bsky.app/profile/benjagm.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky de Benjamin Granados">Bluesky</a><a class="who-link" href="mailto:benjamin.granadosm@gmail.com" aria-label="Email de Benjamin Granados">Email</a>
+        </p>
+      </aside>
+    </div>
     <p class="intro">Talks, workshops and panels, 2021&ndash;2026. In Spanish and English. Most recent first.</p>
   </header>
 
